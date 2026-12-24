@@ -144,7 +144,7 @@ walkaddr(pagetable_t pagetable, uint64 va)
 #if defined(LAB_PGTBL) || defined(SOL_MMAP) || defined(SOL_COW)
 void
 vmprint(pagetable_t pagetable) {
-  // your code here
+  printf("page table %p\n", pagetable);
 }
 #endif
 
