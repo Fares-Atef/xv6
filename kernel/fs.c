@@ -464,6 +464,17 @@ bmap(struct inode *ip, uint bn)
       return 0;
 
     // el block el tany: feh address el data nafsaha
+    bp = bread(ip->dev, addr);
+    a = (uint*)bp->data;
+    if((addr = a[bn % NINDIRECT]) == 0){
+      addr = balloc(ip->dev);
+      if(addr){
+        a[bn % NINDIRECT] = addr;
+        log_write(bp);
+      }
+    }
+    brelse(bp);
+    return addr;
   }
 
   panic("bmap: out of range");
