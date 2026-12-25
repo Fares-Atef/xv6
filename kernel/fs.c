@@ -515,6 +515,14 @@ itrunc(struct inode *ip)
     for(i = 0; i < NINDIRECT; i++){
       if(a[i] == 0)
         continue;
+      // nfady el data blocks el awl, w b3den el block nafso
+      struct buf *bp2 = bread(ip->dev, a[i]);
+      uint *a2 = (uint*)bp2->data;
+      for(j = 0; j < NINDIRECT; j++){
+        if(a2[j])
+          bfree(ip->dev, a2[j]);
+      }
+      brelse(bp2);
       bfree(ip->dev, a[i]);
     }
     brelse(bp);
