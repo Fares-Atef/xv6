@@ -156,6 +156,10 @@ vmprintwalk(pagetable_t pagetable, int level, uint64 va)
     for(int j = level; j <= 2; j++)
       printf(" ..");
     printf("%p: pte %p pa %p\n", (void*)a, (void*)pte, (void*)PTE2PA(pte));
+
+    // lw mfesh R/W/X yb2a de bt4awer 3la table tany
+    if((pte & (PTE_R|PTE_W|PTE_X)) == 0)
+      vmprintwalk((pagetable_t)PTE2PA(pte), level - 1, a);
   }
 }
 
