@@ -498,6 +498,15 @@ itrunc(struct inode *ip)
   }
 
   if(ip->addrs[NDIRECT+1]){
+    // kol entry fel double bt4awer 3la block addresses
+    bp = bread(ip->dev, ip->addrs[NDIRECT+1]);
+    a = (uint*)bp->data;
+    for(i = 0; i < NINDIRECT; i++){
+      if(a[i] == 0)
+        continue;
+      bfree(ip->dev, a[i]);
+    }
+    brelse(bp);
     bfree(ip->dev, ip->addrs[NDIRECT+1]);
     ip->addrs[NDIRECT+1] = 0;
   }
