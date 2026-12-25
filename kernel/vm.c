@@ -142,9 +142,27 @@ walkaddr(pagetable_t pagetable, uint64 va)
 
 
 #if defined(LAB_PGTBL) || defined(SOL_MMAP) || defined(SOL_COW)
+// btetba3 el entries el valid bas, w tnzel lel table elly t7tha
+static void
+vmprintwalk(pagetable_t pagetable, int level, uint64 va)
+{
+  for(int i = 0; i < 512; i++){
+    pte_t pte = pagetable[i];
+    if((pte & PTE_V) == 0)
+      continue;
+
+    // el virtual address = address el table + makan el entry
+    uint64 a = va + ((uint64)i << PXSHIFT(level));
+    for(int j = level; j <= 2; j++)
+      printf(" ..");
+    printf("%p: pte %p pa %p\n", (void*)a, (void*)pte, (void*)PTE2PA(pte));
+  }
+}
+
 void
 vmprint(pagetable_t pagetable) {
   printf("page table %p\n", pagetable);
+  vmprintwalk(pagetable, 2, 0);
 }
 #endif
 
